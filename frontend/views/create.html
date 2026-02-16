@@ -1,0 +1,48 @@
+<h4>Create Incident</h4>
+
+<div class="mb-3">
+    <label>Title</label>
+    <input class="form-control" ng-model="incident.title" required>
+</div>
+
+<div class="mb-3">
+    <label>Service</label>
+    <input class="form-control" ng-model="incident.service" required>
+</div>
+
+<div class="mb-3">
+    <label>Severity</label>
+    <select class="form-control" ng-model="incident.severity">
+        <option>SEV1</option>
+        <option>SEV2</option>
+        <option>SEV3</option>
+        <option>SEV4</option>
+    </select>
+</div>
+
+<div class="mb-3">
+    <label>Status</label>
+    <select class="form-control" ng-model="incident.status">
+        <option>OPEN</option>
+        <option>MITIGATED</option>
+        <option>RESOLVED</option>
+    </select>
+</div>
+
+<div class="mb-3">
+    <label>Owner</label>
+    <input class="form-control" ng-model="incident.owner">
+</div>
+
+<div class="mb-3">
+    <label>Summary</label>
+    <textarea class="form-control" ng-model="incident.summary"></textarea>
+</div>
+
+<button class="btn btn-success" ng-click="create()">
+    Create
+</button>
+
+<div class="alert alert-danger mt-3" ng-if="errorMessage">
+    {{errorMessage}}
+</div>

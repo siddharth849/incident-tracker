@@ -1,0 +1,59 @@
+<div>
+
+    <div class="mb-3">
+        <input type="text" class="form-control"
+               placeholder="Search by title..."
+               ng-model="search"
+               ng-change="searchChanged()">
+    </div>
+
+    <div ng-if="loading" class="alert alert-info">
+        Loading...
+    </div>
+
+    <table class="table table-bordered" ng-if="!loading">
+        <thead>
+        <tr>
+            <th ng-click="sort('title')">Title</th>
+            <th ng-click="sort('service')">Service</th>
+            <th ng-click="sort('severity')">Severity</th>
+            <th ng-click="sort('status')">Status</th>
+            <th ng-click="sort('createdAt')">Created</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr ng-repeat="incident in incidents">
+            <td>{{incident.title}}</td>
+            <td>{{incident.service}}</td>
+            <td>{{incident.severity}}</td>
+            <td>{{incident.status}}</td>
+            <td>{{incident.createdAt | date:'short'}}</td>
+            <td>
+                <a href="#!/incident/{{incident.id}}" class="btn btn-sm btn-primary">
+                    View
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div>
+        <button class="btn btn-secondary"
+                ng-disabled="page === 0"
+                ng-click="changePage(page - 1)">
+            Previous
+        </button>
+
+        <span class="mx-3">
+            Page {{page + 1}} of {{totalPages}}
+        </span>
+
+        <button class="btn btn-secondary"
+                ng-disabled="page >= totalPages - 1"
+                ng-click="changePage(page + 1)">
+            Next
+        </button>
+    </div>
+
+</div>
